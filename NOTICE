@@ -1,0 +1,12 @@
+minimail original code is licensed under the GNU Affero General Public License
+v3.0 (see LICENSE).
+
+The files listed in PROVENANCE.md were copied verbatim from plenynights-store.
+Owner consent recorded 2026-12-16: the owner directed that ALL KIN code,
+including plenynights-store and these copies, is licensed under AGPL-3.0. The
+website's own README and LICENSE were updated in the same decision, so the
+source of the copies now carries the same licence. This repository is therefore
+not blocked on provenance; it is still pre-release and unpublished pending
+deploy authorisation. It is deliberately outside the KIN-Audio-Disc org.
+
+Third-party dependencies installed under node_modules keep their own licenses.

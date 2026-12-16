@@ -1,0 +1,105 @@
+/*
+ * plentynights design tokens — the single owner of every visual value.
+ *
+ * Rules of the house (docs/STATE.md, owner intent 2026-10-30):
+ *  - No hex, duration, or magic spacing number appears anywhere else in the two
+ *    apps. A component that needs a new value adds a token here, so the whole
+ *    surface can be re-tuned in one file (and reviewed in one diff).
+ *  - Colour is ALIASED, not owned: `apps/store/src/lib/lab/theme.ts` computes a
+ *    duotone palette at runtime (measured contrast, not guessed) and emits
+ *    `--lab-*` vars on the element it themes. Every colour below reads
+ *    `var(--lab-x, <fallback>)`, so the lab layer wins wherever it is applied and
+ *    an un-themed page still looks deliberate. Two palettes, one vocabulary.
+ *  - Beauty is a constraint machine too: the accent is allowed on links
+ *    (hover/focus), the active navigation item, progress, the primary action and
+ *    the focus ring ONLY. It never draws a structural border, because an accent
+ *    used everywhere stops meaning anything.
+ *  - Motion is physical and rare. Every transition collapses to 0ms under
+ *    `prefers-reduced-motion: reduce` — see the bottom block; that is not
+ *    optional politeness, it is the accessibility floor.
+ *
+ * Both apps import this file; each maps what it needs into Tailwind's `@theme`
+ * in its own `layout.css` (utilities are per-app, values are shared).
+ */
+
+:root {
+	/* ---- surface + ink -------------------------------------------------- */
+	/* Black on white, matching the storefront's own `--color-ink: #000` /
+	   `--color-paper: #fff` / `--color-fog: #f5f5f4` (`apps/store/src/routes/layout.css`).
+	   These were a warm cream (#f6f3ec / #efece4 / #161511) and read as a sepia
+	   wash next to the shop — the owner's call, 2026-11-10: no cream. */
+	--ink: var(--lab-ink, #000000);
+	--paper: var(--lab-bg, #ffffff);
+	--wash: var(--lab-fill, #f4f4f4);
+	--line: var(--lab-grid, #000000);
+	--muted: var(--lab-mid, #6b6b6b);
+
+	/* ---- accent: pressing ink. Semantic ONLY (see the rule above) ------- */
+	/* Vivid blue on purpose: it is the one hue that cannot be confused with the
+	   three state colours below, so an interactive affordance never reads as a
+	   warning. */
+	--accent: var(--lab-accent, #1a4cff);
+
+	/* ---- state. Never the accent, always distinguishable in greyscale --- */
+	--ok: #16a34a;
+	--warn: #d97706;
+	--bad: #dc2626;
+
+	/* ---- admin surface: one step down from paper so panels read --------- */
+	--admin-bg: #f4f4f4;
+
+	/* ---- type ---------------------------------------------------------- */
+	/* Voice carries the label: release titles, ledes, the store name. */
+	--font-voice: Fraunces, ui-serif, Georgia, 'Times New Roman', serif;
+	/* Interface carries every control, in both apps. `PP Neue Montreal` first is
+	   the storefront's own default stack (`apps/store/src/lib/plasma/theme.ts`,
+	   family 'operator'), so the shop and the admin render the same type. */
+	--font-ui: 'PP Neue Montreal', ui-sans-serif, system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif;
+	/* Data carries ids, timestamps and money. Only the storefront's editorial
+	   surfaces use it now; the admin aligns digits with `tabular-nums` instead. */
+	--font-data: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+	/* Major-third scale (1.25), fluid where it earns it. */
+	--text-caption: 0.75rem; /* 12 */
+	--text-meta: 0.8125rem; /* 13 */
+	--text-body: 1rem; /* 16 */
+	--text-lede: 1.1875rem; /* 19 */
+	--text-title: 1.5rem; /* 24 */
+	--text-section: 1.875rem; /* 30 */
+	--text-display: clamp(1.6875rem, 3vw, 3.375rem); /* 27 → 54 */
+	--text-hero: clamp(2.125rem, 6vw, 6rem); /* 34 → 96 */
+
+	--leading-tight: 0.95;
+	--leading-snug: 1.15;
+	--leading-body: 1.5;
+
+	/* ---- rhythm -------------------------------------------------------- */
+	/* 4px base; the vertical ladder is what makes the storefront read as air. */
+	--space-1: 0.25rem;
+	--space-2: 0.5rem;
+	--space-3: 0.75rem;
+	--space-4: 1rem;
+	--space-5: 1.5rem;
+	--space-6: 2.25rem;
+	--space-7: 3.5rem;
+	--measure: 60ch;
+	--gutter: 18px;
+	--space-section: clamp(70px, 9vw, 150px);
+	--hairline: 1px;
+
+	/* ---- motion -------------------------------------------------------- */
+	--ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+	--motion-fast: 120ms;
+	--motion-base: 220ms;
+	/* Exactly two gestures exist: a fade-in for arriving content and a hairline
+	   slide for the hover/focus underline. Anything else is decoration. */
+}
+
+/* The accessibility floor. Not a convention: a 0ms override so no component can
+   opt out of it, and so "we forgot" cannot be a reason a transition still runs. */
+@media (prefers-reduced-motion: reduce) {
+	:root {
+		--motion-fast: 0ms;
+		--motion-base: 0ms;
+	}
+}

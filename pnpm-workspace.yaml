@@ -1,0 +1,5 @@
+# pnpm 11 reads build approvals here, not from package.json.
+# esbuild (vite) and workerd (wrangler) need their install scripts.
+allowBuilds:
+  esbuild: true
+  workerd: true
